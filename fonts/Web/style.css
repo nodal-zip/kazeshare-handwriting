@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'MyHandwriting';
+  src: url('../EOT/MyHandwriting-Regular.eot?#iefix') format('embedded-opentype'),
+       url('../WOFF2/MyHandwriting-Regular.woff2') format('woff2'),
+       url('../WOFF/MyHandwriting-Regular.woff') format('woff'),
+       url('../TTF/MyHandwriting-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MyHandwriting';
+  src: url('../EOT/MyHandwriting-Bold.eot?#iefix') format('embedded-opentype'),
+       url('../WOFF2/MyHandwriting-Bold.woff2') format('woff2'),
+       url('../WOFF/MyHandwriting-Bold.woff') format('woff'),
+       url('../TTF/MyHandwriting-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+body { font-family: 'MyHandwriting', cursive; font-size: 28px; font-feature-settings: 'kern','liga'; }
