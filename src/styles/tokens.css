@@ -1,0 +1,48 @@
+/* Kazeshare Daylight design tokens — Custom MyHandwriting font edition. */
+@font-face {
+  font-family: 'MyHandwriting';
+  src: url('/fonts/MyHandwriting-Regular.woff2') format('woff2'),
+       url('/fonts/MyHandwriting-Regular.woff') format('woff'),
+       url('/fonts/MyHandwriting-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MyHandwriting';
+  src: url('/fonts/MyHandwriting-Bold.woff2') format('woff2'),
+       url('/fonts/MyHandwriting-Bold.woff') format('woff'),
+       url('/fonts/MyHandwriting-Bold.ttf') format('truetype');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --bg: #fcfbf8;
+  --paper: #fff;
+  --sand: #f1ede4;
+  --ink: #15171a;
+  --ink2: #474c53;
+  --ink3: #6b7078;
+  --line: rgba(21,23,26,.1);
+  --line2: rgba(21,23,26,.28);
+  --acc: #bf4e17;
+  --ok: #1f6b4f;
+  --bad: #9b1c1c;
+  --sky: #d6e6f4;
+  --mint: #d2ead6;
+  --butter: #fae9b3;
+  --blush: #f7dad1;
+  --serif: 'MyHandwriting', cursive, sans-serif;
+  --sans: 'MyHandwriting', cursive, sans-serif;
+  --mono: 'MyHandwriting', cursive, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --g: clamp(14px,4vw,40px);
+  color-scheme: light;
+}
+
+html, body, button, input, select, textarea, code, pre {
+  font-family: 'MyHandwriting', cursive, sans-serif !important;
+}

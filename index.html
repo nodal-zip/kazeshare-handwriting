@@ -1,224 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kazeshare — MyHandwriting Preview</title>
-  <style>
-    @font-face {
-      font-family: 'MyHandwriting';
-      src: url('./fonts/WOFF2/MyHandwriting-Regular.woff2') format('woff2'),
-           url('./fonts/WOFF/MyHandwriting-Regular.woff') format('woff'),
-           url('./fonts/TTF/MyHandwriting-Regular.ttf') format('truetype');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'MyHandwriting';
-      src: url('./fonts/WOFF2/MyHandwriting-Bold.woff2') format('woff2'),
-           url('./fonts/WOFF/MyHandwriting-Bold.woff') format('woff'),
-           url('./fonts/TTF/MyHandwriting-Bold.ttf') format('truetype');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --paper: #fdfcf7;
-      --ink: #2c3e50;
-      --ink-light: #4a607a;
-      --line: #e4e9f0;
-      --accent: #3b5998;
-      --note-bg: #fffdf0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'MyHandwriting', cursive, sans-serif;
-      background-color: var(--paper);
-      background-image: linear-gradient(var(--line) 1px, transparent 1px);
-      background-size: 100% 2.2rem;
-      color: var(--ink);
-      line-height: 2.2rem;
-      min-height: 100vh;
-      padding: 2rem 1.25rem;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 0.4rem;
-      margin-bottom: 2.2rem;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.9rem;
-      letter-spacing: 0.5px;
-    }
-
-    nav a {
-      margin-left: 1.2rem;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 1.25rem;
-      border-bottom: 1.5px dashed transparent;
-      transition: border-color 0.2s;
-    }
-
-    nav a:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    .hero {
-      margin-bottom: 2.5rem;
-    }
-
-    .hero h1 {
-      font-weight: 700;
-      font-size: 2.4rem;
-      line-height: 1.3;
-      margin-bottom: 0.8rem;
-      color: var(--accent);
-    }
-
-    .hero p {
-      font-size: 1.35rem;
-      color: var(--ink-light);
-      max-width: 60ch;
-    }
-
-    .btn-row {
-      margin-top: 1.4rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: 'MyHandwriting', cursive, sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      padding: 0.35rem 1.2rem;
-      border: 2px solid var(--ink);
-      border-radius: 6px 12px 8px 10px;
-      background: #fff;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 3px 3px 0 var(--ink);
-      transition: transform 0.12s, box-shadow 0.12s;
-      text-decoration: none;
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
-    }
-
-    .card {
-      background: var(--note-bg);
-      border: 2px solid var(--ink);
-      border-radius: 10px 6px 12px 8px;
-      padding: 1.4rem 1.6rem;
-      margin-bottom: 2rem;
-      box-shadow: 4px 4px 0 rgba(44, 62, 80, 0.12);
-    }
-
-    .card h2 {
-      font-weight: 700;
-      font-size: 1.55rem;
-      margin-bottom: 0.5rem;
-      text-decoration: underline wavy rgba(59, 89, 152, 0.4);
-      text-underline-offset: 5px;
-    }
-
-    .card ul {
-      padding-left: 1.3rem;
-      font-size: 1.25rem;
-    }
-
-    .sandbox textarea {
-      width: 100%;
-      min-height: 110px;
-      margin-top: 0.6rem;
-      padding: 0.8rem;
-      font-family: 'MyHandwriting', cursive, sans-serif;
-      font-size: 1.3rem;
-      line-height: 1.8rem;
-      color: var(--ink);
-      background: transparent;
-      border: 1.5px dashed var(--ink-light);
-      border-radius: 6px;
-      outline: none;
-      resize: vertical;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 3rem;
-      font-size: 1.15rem;
-      color: var(--ink-light);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kazeshare | Send files with a six-digit code. No account, gone after download</title>
+  <meta name="description" content="Send files up to 500 MB between phone, tablet and laptop with a six-digit code or QR scan. No account, no app to install, and the file is removed after one download." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#fcfbf8" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kazeshare" />
+  <meta property="og:title" content="Kazeshare | Send it once. Let it disappear." />
+  <meta property="og:description" content="Share files with a six-digit code or QR scan. No account, no install, removed after one download." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kazeshare | Send it once. Let it disappear." />
+  <meta name="twitter:description" content="Six-digit code or QR scan. No account. Removed after one download." />
+  <!-- Add canonical, og:url and a 1200x630 og:image when the production domain is finalized. -->
+<script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"WebApplication","name":"Kazeshare","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Browser-based temporary file sharing using a six-digit pairing code or QR code. No account required.","browserRequirements":"Requires a modern web browser"},
+      {"@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Do I need an account or an app?","acceptedAnswer":{"@type":"Answer","text":"No. Sending and receiving both happen in a modern browser, with no sign-up and nothing to install."}},
+        {"@type":"Question","name":"How large can a file be?","acceptedAnswer":{"@type":"Answer","text":"Up to 500 MB per transfer. Compress larger collections into a single ZIP first."}},
+        {"@type":"Question","name":"How long does a pairing code last?","acceptedAnswer":{"@type":"Answer","text":"A pairing code is valid for 30 seconds. If it lapses, your staged file stays put and you can generate a new code in one tap."}},
+        {"@type":"Question","name":"When is the file removed?","acceptedAnswer":{"@type":"Answer","text":"Right after it is downloaded once, or after one hour if nobody claims it."}},
+        {"@type":"Question","name":"Is the QR code different from the six digits?","acceptedAnswer":{"@type":"Answer","text":"No. The QR code carries the same code, so scanning it is a shortcut for typing the six digits."}}
+      ]}
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand"># Kazeshare</div>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#try">Try Font</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <h1>Share files like sharing clean notebook pages.</h1>
-      <p>
-        Simple, minimal, and no clutter. Yeh ek frontend-only preview hai jo
-        seedha aapki apni <strong>MyHandwriting</strong> font files use karta hai.
-      </p>
-      <div class="btn-row">
-        <a href="#try" class="btn primary">Try Live Textbox</a>
-        <a href="#features" class="btn">See Notes</a>
-      </div>
-    </section>
-
-    <section id="features" class="card">
-      <h2>Note: Custom Font Setup</h2>
-      <ul>
-        <li>Google Fonts completely removed — pure custom <strong>@font-face</strong> rules.</li>
-        <li>Supports both <strong>Regular (400)</strong> and <strong>Bold (700)</strong> weights.</li>
-        <li>Loads WOFF2 first, with WOFF and TTF fallbacks from <code>./fonts/WOFF2/</code>, <code>./fonts/WOFF/</code>, and <code>./fonts/TTF/</code>.</li>
-      </ul>
-    </section>
-
-    <section id="try" class="card sandbox">
-      <h2>Try typing in your handwriting font:</h2>
-      <textarea placeholder="Yahan kuch bhi type karke dekho...">ATP is our energy currency. Type anything here to see how your site looks in your exact handwriting!</textarea>
-    </section>
-
-    <footer>
-      Made for Kazeshare preview · Custom MyHandwriting Font Pack
-    </footer>
-  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

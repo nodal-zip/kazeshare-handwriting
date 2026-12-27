@@ -1,0 +1,87 @@
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 20px}
+.mode-choice{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 13px;border:1px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink2);font-size:.875rem;font-weight:500;text-align:center}
+.mode-choice .ic{width:18px;height:18px}
+.mode-choice.active{border-color:var(--ink);background:#f4f1e9;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.receive-target{margin:-4px 0 18px;padding:16px;border-radius:16px;background:#f4f1e9}
+.receive-target .sub{margin:7px 0 12px;color:var(--ink2);font-size:.8125rem}
+.target-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.target-row input,.code-input{width:100%;height:48px;min-width:0;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font:500 1rem var(--mono);letter-spacing:.06em}
+.target-row .btn{min-height:48px;padding:0 14px;font-size:.8125rem}
+.code-input{margin:10px 0 14px;font-size:1.2rem}
+.receive-separator{display:flex;align-items:center;gap:12px;margin:17px 0;color:var(--ink3);font:500 .6875rem var(--mono);letter-spacing:.1em}
+.receive-separator:before,.receive-separator:after{content:"";height:1px;flex:1;background:var(--line)}
+.receive-request-callout{display:grid;gap:14px;margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#faf8f3}
+.receive-request-callout b{display:block;font:400 1.4rem var(--serif);color:var(--ink)}
+.receive-request-callout p{margin-top:5px;color:var(--ink2);font-size:.8125rem;line-height:1.5}
+.receive-request-callout .btn{width:100%}
+.receive-request-code{display:grid;justify-items:center;gap:18px;margin:20px 0;padding:22px;border-radius:20px;background:#faf8f3}
+.receive-request-code .cdl{margin-top:0;width:100%}
+.receive-request-code .q{width:176px;padding:11px}
+.upload-status{display:flex;align-items:center;gap:14px;margin:22px 0}
+.upload-status strong{min-width:42px;text-align:right;font:500 .875rem var(--mono);font-variant-numeric:tabular-nums}
+.upload-track{flex:1;height:8px;overflow:hidden;border-radius:99px;background:rgba(21,23,26,.1)}
+.upload-track span{display:block;height:100%;border-radius:inherit;background:var(--acc);transition:width .2s ease}
+@media(max-width:520px){
+  .mode-row{grid-template-columns:1fr}
+  .target-row{grid-template-columns:1fr}
+  .target-row .btn{width:100%}
+  .receive-request-callout{padding:15px}
+}
+
+
+/* Focused transfer routes: remove the unused direction switch and tighten the mobile canvas. */
+.ks-flow-route .tabs { display: none; }
+.ks-flow-route .sec { padding-top: 0; padding-bottom: clamp(44px, 8vw, 88px); }
+.ks-flow-route .try-panel { margin-top: clamp(22px, 4vw, 44px); }
+@media (max-width: 600px) {
+  .ks-flow-route .wrap { width: min(100% - 28px, 760px); }
+  .ks-flow-route .try-panel { padding: 22px 16px; border-radius: 20px; }
+  .ks-flow-route .q { max-width: min(100%, 220px); margin-inline: auto; }
+  .ks-flow-route .q svg { width: 100%; height: auto; }
+  .ks-flow-route .acts { flex-wrap: wrap; }
+  .ks-flow-route .btn { min-height: 46px; }
+}
+
+
+/* Compact responsive footer: keep link groups beside the brand on wide screens. */
+.fpanel .fg {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.55fr) repeat(3, minmax(112px, 1fr));
+  align-items: start;
+  gap: clamp(18px, 3vw, 42px);
+}
+.fpanel .fg > nav,
+.fpanel .fg > div { min-width: 0; }
+.fpanel .fg > nav ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.fpanel .fg > nav li + li { margin-top: 8px; }
+.fpanel .fg > div:first-child p { max-width: 28ch; }
+.fpanel .status-copy { max-width: 22ch; }
+.fpanel .fb { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+
+/* Friendly, restrained upload motion while chunk requests are in flight. */
+.upload-wait { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin: 8px auto 18px; }
+.upload-wait-orbit { position: absolute; inset: 3px; border: 1px solid rgba(21,23,26,.13); border-radius: 50%; animation: ks-upload-orbit 5s linear infinite; }
+.upload-wait-orbit i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.upload-wait-orbit i:nth-child(1) { top: 7px; left: 18px; }
+.upload-wait-orbit i:nth-child(2) { right: 3px; top: 43px; width: 5px; height: 5px; opacity: .65; }
+.upload-wait-orbit i:nth-child(3) { bottom: 9px; left: 21px; width: 4px; height: 4px; opacity: .45; }
+.upload-wait-core { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid var(--line2); border-radius: 19px; background: #fff; color: var(--acc); box-shadow: 0 8px 24px rgba(28,25,20,.08); animation: ks-upload-breathe 2.2s ease-in-out infinite; }
+.upload-wait-name { max-width: 100%; overflow-wrap: anywhere; }
+.upload-wait-hint { margin-top: 7px; color: var(--ink3); font-size: .78rem; text-align: center; }
+@keyframes ks-upload-orbit { to { transform: rotate(360deg); } }
+@keyframes ks-upload-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.035); } }
+
+@media (max-width: 760px) {
+  .fpanel .fg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; }
+  .fpanel .fg > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .fpanel .fg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .fpanel .fg > div:first-child { grid-column: 1 / -1; }
+  .fpanel .fb { flex-direction: column; align-items: flex-start; }
+  .upload-wait { width: 78px; height: 78px; }
+  .upload-wait-core { width: 50px; height: 50px; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .upload-wait-orbit, .upload-wait-core { animation: none; }
+}
