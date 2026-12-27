@@ -7,9 +7,9 @@
   <style>
     @font-face {
       font-family: 'MyHandwriting';
-      src: url('./fonts/MyHandwriting-Regular.woff2') format('woff2'),
-           url('./fonts/MyHandwriting-Regular.woff') format('woff'),
-           url('./fonts/MyHandwriting-Regular.ttf') format('truetype');
+      src: url('./fonts/WOFF2/MyHandwriting-Regular.woff2') format('woff2'),
+           url('./fonts/WOFF/MyHandwriting-Regular.woff') format('woff'),
+           url('./fonts/TTF/MyHandwriting-Regular.ttf') format('truetype');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -17,9 +17,9 @@
 
     @font-face {
       font-family: 'MyHandwriting';
-      src: url('./fonts/MyHandwriting-Bold.woff2') format('woff2'),
-           url('./fonts/MyHandwriting-Bold.woff') format('woff'),
-           url('./fonts/MyHandwriting-Bold.ttf') format('truetype');
+      src: url('./fonts/WOFF2/MyHandwriting-Bold.woff2') format('woff2'),
+           url('./fonts/WOFF/MyHandwriting-Bold.woff') format('woff'),
+           url('./fonts/TTF/MyHandwriting-Bold.ttf') format('truetype');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
@@ -207,7 +207,7 @@
       <ul>
         <li>Google Fonts completely removed — pure custom <strong>@font-face</strong> rules.</li>
         <li>Supports both <strong>Regular (400)</strong> and <strong>Bold (700)</strong> weights.</li>
-        <li>Loads WOFF2 first, with WOFF and TTF fallbacks from <code>./fonts/</code>.</li>
+        <li>Loads WOFF2 first, with WOFF and TTF fallbacks from <code>./fonts/WOFF2/</code>, <code>./fonts/WOFF/</code>, and <code>./fonts/TTF/</code>.</li>
       </ul>
     </section>
 
